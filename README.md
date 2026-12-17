@@ -258,20 +258,27 @@ The generative model consumes the evidence package and produces a structured exp
 
 ## 🚀 Quick Start
 
-> The pipeline above is the design target, and this section is completed as each component lands (setup, dependencies, ARM64 build steps, model download/conversion).
-
 ```bash
-git clone <repo-url>
-cd hexasentinel
+git clone https://github.com/xerxes0001/Hexa_Sentinel.git
+cd Hexa_Sentinel
 
-# Backend (planned)
+# Backend (Python 3.11 / 3.12)
 pip install -r backend/requirements.txt
-uvicorn backend.api.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn backend.api.main:app --host 127.0.0.1 --port 8000
 
-# Dashboard (planned)
+# Dashboard (Node.js 18+), in a second terminal
 npm install
 npm run dev
 ```
+
+On Windows 11 ARM64 you can also run `setup.bat` as Administrator for the one-click setup flow.
+
+```bash
+npm test        # Vitest suite (engine, data, API tests)
+npm run build   # Production bundle in dist/
+```
+
+> The backend starts in **simulation mode** automatically when Npcap or Administrator rights are unavailable, and falls back to the deterministic analyst when the on-device Llama model is not installed, so the dashboard works end-to-end on any development machine.
 
 ---
 

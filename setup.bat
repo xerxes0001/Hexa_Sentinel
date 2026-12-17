@@ -50,7 +50,7 @@ if %ERRORLEVEL% EQU 0 (
 )
 
 REM 1c. Python 3.11+ check
-python --version 2>nul | findstr /r "3\.[1-9][1-9]" >nul
+python -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>&1
 if %ERRORLEVEL% NEQ 0 (
     python --version 2>nul
     echo  [FAIL] Python 3.11+ required.
@@ -62,7 +62,7 @@ for /f "tokens=2" %%v in ('python --version 2^>^&1') do set PY_VER=%%v
 echo  [OK]  Python %PY_VER% found.
 
 REM 1d. Node.js 18+ check
-node --version 2>nul | findstr /r "v[2-9][0-9]\|v1[8-9]" >nul
+node -e "process.exit(parseInt(process.versions.node, 10) >= 18 ? 0 : 1)" >nul 2>&1
 if %ERRORLEVEL% NEQ 0 (
     node --version 2>nul
     echo  [FAIL] Node.js 18+ required.
@@ -161,25 +161,7 @@ REM ─────────────────────────�
 echo [STEP 4/5] Silicon Check — NPU Driver Handshake...
 echo.
 
-python -c "
-import onnxruntime as ort
-providers = ort.get_available_providers()
-print('  Available ONNX providers:', providers)
-qnn = 'QNNExecutionProvider' in providers
-print('  QNN Execution Provider  :', 'YES — Hexagon NPU active' if qnn else 'NO  — CPU fallback mode')
-
-if qnn:
-    print('  Loading QnnHtp.dll (Hexagon NPU backend)...')
-    try:
-        sess = ort.InferenceSession('backend/models/anomaly_classifier.onnx',
-            providers=[('QNNExecutionProvider',{'backend_path':'QnnHtp.dll','htp_arch':'73'})])
-        print('  NPU arch 73 confirmed — Snapdragon X Elite Hexagon NPU active.')
-        print('  [OK]  Sub-3ms inference path confirmed.')
-    except Exception as e:
-        print(f'  [WARN] QNN EP load: {e}')
-else:
-    print('  [INFO] Running in CPU mode — all features work, NPU acceleration unavailable.')
-" 2>nul
+python scripts\check_npu.py
 echo.
 
 REM ─────────────────────────────────────────────────────────────────────────
