@@ -1,9 +1,9 @@
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const MIN_ENTRIES = 8 // ensure smooth loop
 
 export default function BGPTicker() {
-  const ticker = useSHYENStore(s => s.ticker)
+  const ticker = useHexaSentinelStore(s => s.ticker)
 
   // Pad to minimum entries for smooth animation
   const padded = ticker.length === 0

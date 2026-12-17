@@ -79,7 +79,7 @@ describe('matchPrecedents — weighted similarity scoring', () => {
   })
 
   it('sector mismatch never crashes and never awards sector points for precedents with no known sector', () => {
-    // Pakistan/YouTube has sectors:[] (real target wasn't in SHYEN's taxonomy)
+    // Pakistan/YouTube has sectors:[] (real target wasn't in HexaSentinel's taxonomy)
     const matches = matchPrecedents({ type: 'ORIGIN_HIJACK', severity: 'LOW', victim: { sector: 'Financial' } })
     const pk = matches.find(m => m.id === 'pakistan-youtube-2008')
     expect(pk).toBeTruthy() // still matches on type, just without the sector bonus

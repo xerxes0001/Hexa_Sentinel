@@ -9,7 +9,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import AttackDropdown from './AttackDropdown.jsx'
 import earthMapUrl from '../../assets/earth-map.png'
 import { INDIA_BOUNDARY, INDIA_ISLAND_TERRITORIES } from '../../data/indiaBoundary.js'
@@ -49,7 +49,7 @@ function arcPoints(from, to, segments = 60, lift = 0.35) {
 }
 
 export default function Globe3D({ onViewHistory, onCountryClick }) {
-  const incidents     = useSHYENStore(s => s.incidents)
+  const incidents     = useHexaSentinelStore(s => s.incidents)
   const incidentsRef  = useRef(incidents)
   incidentsRef.current = incidents
 

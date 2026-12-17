@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const FORENSICS_ACTION = {
   key: 'forensics',
@@ -119,14 +119,14 @@ function ActionRow({ action, incident, done, onExecute, executing }) {
 }
 
 // ── Countermeasure panel — same real, RFC-format artifacts for BOTH a real
-// RIPE RIS detection and a Breach Simulator demo run. SHYEN has no BGP
+// RIPE RIS detection and a Breach Simulator demo run. HexaSentinel has no BGP
 // session, RPKI signing authority, or IXP peering, so it never claims these
 // were actually pushed to the network — only that they were generated,
 // autonomously, the instant the incident was confirmed. Wording below
 // differs only to make clear whether the underlying attack was real or a
 // demo; the artifacts themselves are identical in both cases.
 export default function ResponseActions({ incident }) {
-  const triggerAction = useSHYENStore(s => s.triggerAction)
+  const triggerAction = useHexaSentinelStore(s => s.triggerAction)
   const [executing, setExecuting] = useState(null)
 
   const isDemo    = !!incident.isSimulated

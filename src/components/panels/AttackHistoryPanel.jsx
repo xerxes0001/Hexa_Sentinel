@@ -3,7 +3,7 @@
  * Full-screen overlay with graphs and logs of all historical incidents
  */
 import { useState } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import { exportIncidentsJSON } from '../../utils/jsonExport.js'
 import Last24hSummary from '../summary/Last24hSummary.jsx'
 import { SEVERITY_COLORS as SEV_COLOR, SEVERITY_ORDER as SEV_ORDER } from '../../utils/severity.js'
@@ -62,7 +62,7 @@ function SeverityDonut({ incidents }) {
 }
 
 export default function AttackHistoryPanel({ onClose }) {
-  const incidents = useSHYENStore(s => s.incidents)
+  const incidents = useHexaSentinelStore(s => s.incidents)
   const [view, setView] = useState('overview') // 'overview' | 'origins' | 'log'
   const [severityFilter, setSeverityFilter] = useState('All')
 

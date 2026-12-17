@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import { chatWithHexaSentinel } from '../../api/hexasentinelAPI.js'
 import VoiceQuery from '../shared/VoiceQuery.jsx'
 
@@ -20,20 +20,20 @@ const SUGGESTIONS = [
 
 export default function AdminChat() {
   // ── Selective Zustand subscriptions ────────────────────────────────────
-  // Previously used useSHYENStore() with NO selector, which subscribed the
+  // Previously used useHexaSentinelStore() with NO selector, which subscribed the
   // component to the ENTIRE store.  incidents + activityLog update on every
   // WebSocket message, causing continuous re-renders that destroyed input
   // focus and prevented typing.  Each field now has its own selector so
   // only the relevant state slice triggers a re-render.
-  const chatMessages   = useSHYENStore(s => s.chatMessages)
-  const addChatMessage = useSHYENStore(s => s.addChatMessage)
-  const clearChat      = useSHYENStore(s => s.clearChat)
+  const chatMessages   = useHexaSentinelStore(s => s.chatMessages)
+  const addChatMessage = useHexaSentinelStore(s => s.addChatMessage)
+  const clearChat      = useHexaSentinelStore(s => s.clearChat)
 
   // incidents + activityLog are only needed when send() fires — we read
   // them from store state at call-time instead of subscribing, so real-time
   // WebSocket updates never trigger a re-render of this component.
-  const getIncidents   = () => useSHYENStore.getState().incidents
-  const getActivityLog = () => useSHYENStore.getState().activityLog
+  const getIncidents   = () => useHexaSentinelStore.getState().incidents
+  const getActivityLog = () => useHexaSentinelStore.getState().activityLog
 
   const [input, setInput]  = useState('')
   const [loading, setLoad] = useState(false)

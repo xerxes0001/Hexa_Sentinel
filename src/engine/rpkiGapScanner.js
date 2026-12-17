@@ -1,9 +1,9 @@
 /**
  * Proactive RPKI Gap Scanner
  *
- * Everything else in SHYEN is REACTIVE — it fires after a hijack is already
+ * Everything else in HexaSentinel is REACTIVE — it fires after a hijack is already
  * happening. This is the preventive half: continuously audit every prefix
- * SHYEN monitors against live RPKI data and surface which ones have NO ROA
+ * HexaSentinel monitors against live RPKI data and surface which ones have NO ROA
  * coverage right now — i.e. "front doors currently left unlocked" — before
  * anyone hijacks them. This is closer to real security-posture-management
  * tooling (the direction things like Kentik's RPKI tracking go) than a

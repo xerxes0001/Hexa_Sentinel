@@ -1,5 +1,5 @@
 import { useEffect, useState, lazy, Suspense } from 'react'
-import { useSHYENStore }      from './store/useSHYENStore.js'
+import { useHexaSentinelStore }      from './store/useHexaSentinelStore.js'
 import { RIPERISConnection, scoreConfidence, scoreConfidenceBreakdown } from './api/ripeRIS.js'
 import { getDecision, connectThreatStream, checkHealth } from './api/hexasentinelAPI.js'
 import { preCheckRPKI }       from './api/rpkiCheck.js'
@@ -58,11 +58,11 @@ let incidentIdCounter    = 100
 // (Sermpezis et al., "ARTEMIS: Neutralizing BGP Hijacking within a Minute",
 // ACM/IEEE ToN 2018 — the RIPE-hosted, production BGP hijack detector):
 //   - ARTEMIS finds that requiring >=2 INDEPENDENT monitors/vantage points
-//     to see the same anomaly "greatly reduces false positives"; SHYEN
+//     to see the same anomaly "greatly reduces false positives"; HexaSentinel
 //     requires the same (VANTAGE_CORROBORATION_REQUIRED below).
 //   - ARTEMIS achieves its published near-zero false-positive rate because
 //     it has operator-confirmed ground truth for legitimate origin ASNs.
-//     SHYEN only has a heuristic ASN/prefix reference table, not ground
+//     HexaSentinel only has a heuristic ASN/prefix reference table, not ground
 //     truth — so it also raises the confidence bar (MIN_CONFIDENCE_TO_INCIDENT)
 //     as a second, compensating filter for that weaker ownership signal.
 const PER_PREFIX_COOLDOWN        = 10000   // 10s per unique prefix/origin pair (fast churn)
@@ -88,7 +88,7 @@ const TICKER_DEDUPE_MS   = 45000
 
 async function enrichAndAdd(incident) {
   // Always pull fresh store state — never rely on a passed-in object that may be stale
-  const store                      = useSHYENStore.getState()
+  const store                      = useHexaSentinelStore.getState()
 
   // ── Interruption Handling — pause gate ──────────────────────────────────
   // Single choke point for BOTH the live RIS feed and demo mode (see the
@@ -122,13 +122,13 @@ async function enrichAndAdd(incident) {
 
   // ── COUNTERMEASURE GENERATION — runs for BOTH real and simulated incidents.
   // This is the real, autonomous part: the moment an incident is confirmed,
-  // SHYEN generates the exact RFC-format artifacts (RPKI ROA, RTBH, Flowspec)
+  // HexaSentinel generates the exact RFC-format artifacts (RPKI ROA, RTBH, Flowspec)
   // a NOC engineer would deploy. For a REAL incident these are genuinely
   // ready to copy and hand to a human operator. For a SIMULATED (demo)
   // incident, the same generator runs against the fake attack, so the demo
   // showcases the actual capability instead of a disconnected fake button.
   const countermeasures = generateCountermeasures(enriched)
-  useSHYENStore.setState(s => ({
+  useHexaSentinelStore.setState(s => ({
     incidents: s.incidents.map(i => i.id === enriched.id
       ? { ...i, countermeasures, countermeasuresReady: true }
       : i),
@@ -145,14 +145,14 @@ async function enrichAndAdd(incident) {
   if (enriched.isSimulated) {
     // ── DEMO-ONLY — after a realistic delay, also flip to the theatrical
     // "MITIGATED" completion badge so the demo has a satisfying payoff.
-    // This never runs for real incidents; SHYEN cannot claim real mitigation.
+    // This never runs for real incidents; HexaSentinel cannot claim real mitigation.
     const delay = getMitigationDelay(enriched.severity, enriched.isRepeatAttacker)
     setTimeout(() => {
-      const freshStore = useSHYENStore.getState()
+      const freshStore = useHexaSentinelStore.getState()
       const current    = freshStore.incidents.find(i => i.id === enriched.id)
       if (!current || current.status === 'MITIGATED') return
       const { updated, actions } = executeDeterministicMitigation(current)
-      useSHYENStore.setState(s => ({
+      useHexaSentinelStore.setState(s => ({
         incidents: s.incidents.map(i => i.id === enriched.id ? updated : i),
         activityLog: [...s.activityLog, {
           id: Date.now(), level: 'SUCCESS',
@@ -169,9 +169,9 @@ async function enrichAndAdd(incident) {
     preCheckRPKI(enriched).then(rpki => {
       if (!rpki) return
       // Use fresh store ref — enriched.id is stable, store refs may have changed
-      useSHYENStore.getState().setIncidentRPKI(enriched.id, rpki)
+      useHexaSentinelStore.getState().setIncidentRPKI(enriched.id, rpki)
       const label = rpki.valid ? 'RPKI VALID' : rpki.invalid ? 'RPKI INVALID — vulnerable' : 'RPKI UNKNOWN'
-      useSHYENStore.getState().addActivityLog?.(rpki.valid ? 'SUCCESS' : 'INFO', `RPKI check (${enriched.prefix}): ${label}`, enriched.id)
+      useHexaSentinelStore.getState().addActivityLog?.(rpki.valid ? 'SUCCESS' : 'INFO', `RPKI check (${enriched.prefix}): ${label}`, enriched.id)
 
       const rpkiState   = rpki.invalid ? 'invalid' : rpki.valid ? 'valid' : 'not-found'
       const vantageBonus = Math.min((enriched.confirmedPoints?.length ?? 1) - 1, 4) * 5
@@ -190,8 +190,8 @@ async function enrichAndAdd(incident) {
         : factors
       const updatedConf = Math.min(99, Math.round(baseScore + vantageBonus))
       if (updatedConf !== enriched.confidence) {
-        useSHYENStore.getState().setIncidentConfidence?.(enriched.id, updatedConf, breakdown)
-        useSHYENStore.getState().addActivityLog?.('INFO', `Confidence updated: ${enriched.confidence}% → ${updatedConf}% (RPKI ${rpkiState})`, enriched.id)
+        useHexaSentinelStore.getState().setIncidentConfidence?.(enriched.id, updatedConf, breakdown)
+        useHexaSentinelStore.getState().addActivityLog?.('INFO', `Confidence updated: ${enriched.confidence}% → ${updatedConf}% (RPKI ${rpkiState})`, enriched.id)
       }
     })
   }
@@ -205,7 +205,7 @@ async function enrichAndAdd(incident) {
   if (!enriched.isSimulated) {
     checkCoordinatedAttack(enriched).then(match => {
       if (!match) return
-      useSHYENStore.setState(s => ({
+      useHexaSentinelStore.setState(s => ({
         incidents: s.incidents.map(i => i.id === enriched.id
           ? { ...i, coordinatedAttack: match, severity: 'CRITICAL' }
           : i),
@@ -223,8 +223,8 @@ async function enrichAndAdd(incident) {
   if (!enriched.isSimulated && enriched.attacker?.country === '??') {
     lookupASCountry(enriched.attacker.asn).then(result => {
       if (result?.country && result.country !== 'XX') {
-        useSHYENStore.getState().setIncidentAttackerCountry(enriched.id, result.country)
-        useSHYENStore.getState().addActivityLog?.('INFO', `Resolved attacker origin: ${enriched.attacker.asn} → ${result.country}`, enriched.id)
+        useHexaSentinelStore.getState().setIncidentAttackerCountry(enriched.id, result.country)
+        useHexaSentinelStore.getState().addActivityLog?.('INFO', `Resolved attacker origin: ${enriched.attacker.asn} → ${result.country}`, enriched.id)
       }
     })
   }
@@ -239,16 +239,16 @@ async function enrichAndAdd(incident) {
           name:      result.holder || enriched.victim.name,
           isUnknown: false,
         }
-        useSHYENStore.getState().setIncidentVictim?.(enriched.id, resolvedVictim)
-        useSHYENStore.getState().addActivityLog?.('INFO', `Resolved victim: ${enriched.prefix} → ${result.asn} (${result.holder})`, enriched.id)
+        useHexaSentinelStore.getState().setIncidentVictim?.(enriched.id, resolvedVictim)
+        useHexaSentinelStore.getState().addActivityLog?.('INFO', `Resolved victim: ${enriched.prefix} → ${result.asn} (${result.holder})`, enriched.id)
       }
     })
   }
 
   // ── Autonomous AI — skip for simulated incidents (Llama runs on Hexagon NPU) ─
   if (!enriched.isSimulated) {
-    getDecision(enriched, () => useSHYENStore.getState().markAIAnalyzing(enriched.id))
-      .then(d => { if (d) useSHYENStore.getState().markAIDecided(enriched.id, d) })
+    getDecision(enriched, () => useHexaSentinelStore.getState().markAIAnalyzing(enriched.id))
+      .then(d => { if (d) useHexaSentinelStore.getState().markAIDecided(enriched.id, d) })
   }
 
   return enriched.id
@@ -264,12 +264,12 @@ function detectAttackType(entry) {
 }
 
 function RecoveryBanner() {
-  const recoveredSession         = useSHYENStore(s => s.recoveredSession)
-  const recoveredAt              = useSHYENStore(s => s.recoveredAt)
-  const recoveredUnfinishedCount = useSHYENStore(s => s.recoveredUnfinishedCount)
-  const isPaused                 = useSHYENStore(s => s.isPaused)
-  const incidentCount            = useSHYENStore(s => s.incidents.length)
-  const dismissRecoveryBanner    = useSHYENStore(s => s.dismissRecoveryBanner)
+  const recoveredSession         = useHexaSentinelStore(s => s.recoveredSession)
+  const recoveredAt              = useHexaSentinelStore(s => s.recoveredAt)
+  const recoveredUnfinishedCount = useHexaSentinelStore(s => s.recoveredUnfinishedCount)
+  const isPaused                 = useHexaSentinelStore(s => s.isPaused)
+  const incidentCount            = useHexaSentinelStore(s => s.incidents.length)
+  const dismissRecoveryBanner    = useHexaSentinelStore(s => s.dismissRecoveryBanner)
 
   if (!recoveredSession) return null
 
@@ -296,29 +296,29 @@ function RecoveryBanner() {
 
 export default function App() {
   // Selective store subscriptions — do NOT subscribe to full store here.
-  // `useSHYENStore()` (no selector) re-renders App on EVERY store mutation,
+  // `useHexaSentinelStore()` (no selector) re-renders App on EVERY store mutation,
   // including setSystemTime which fires every 1s. That causes selectedIncident
   // to be recomputed and passed as a new object to DetailPanel every second,
   // massively increasing the chance of hitting transient render errors that black the panel.
-  const incidents           = useSHYENStore(s => s.incidents)
-  const appMode             = useSHYENStore(s => s.appMode)
-  const selectedIncidentId  = useSHYENStore(s => s.selectedIncidentId)
-  const selectIncident      = useSHYENStore(s => s.selectIncident)
-  const addTickerEntry      = useSHYENStore(s => s.addTickerEntry)
-  const setSystemTime       = useSHYENStore(s => s.setSystemTime)
-  const setRisStatus        = useSHYENStore(s => s.setRisStatus)
-  const setRisError         = useSHYENStore(s => s.setRisError)
-  const incrementRisStats   = useSHYENStore(s => s.incrementRisStats)
-  const markAIDecided       = useSHYENStore(s => s.markAIDecided)
-  const markAIAnalyzing     = useSHYENStore(s => s.markAIAnalyzing)
-  const setIncidentRPKI     = useSHYENStore(s => s.setIncidentRPKI)
-  const setIncidentAttackerCountry = useSHYENStore(s => s.setIncidentAttackerCountry)
-  const addActivityLog      = useSHYENStore(s => s.addActivityLog)
-  const addVantageConfirmation = useSHYENStore(s => s.addVantageConfirmation)
-  const setAPNICLoaded      = useSHYENStore(s => s.setAPNICLoaded)
-  const addIncident         = useSHYENStore(s => s.addIncident)
+  const incidents           = useHexaSentinelStore(s => s.incidents)
+  const appMode             = useHexaSentinelStore(s => s.appMode)
+  const selectedIncidentId  = useHexaSentinelStore(s => s.selectedIncidentId)
+  const selectIncident      = useHexaSentinelStore(s => s.selectIncident)
+  const addTickerEntry      = useHexaSentinelStore(s => s.addTickerEntry)
+  const setSystemTime       = useHexaSentinelStore(s => s.setSystemTime)
+  const setRisStatus        = useHexaSentinelStore(s => s.setRisStatus)
+  const setRisError         = useHexaSentinelStore(s => s.setRisError)
+  const incrementRisStats   = useHexaSentinelStore(s => s.incrementRisStats)
+  const markAIDecided       = useHexaSentinelStore(s => s.markAIDecided)
+  const markAIAnalyzing     = useHexaSentinelStore(s => s.markAIAnalyzing)
+  const setIncidentRPKI     = useHexaSentinelStore(s => s.setIncidentRPKI)
+  const setIncidentAttackerCountry = useHexaSentinelStore(s => s.setIncidentAttackerCountry)
+  const addActivityLog      = useHexaSentinelStore(s => s.addActivityLog)
+  const addVantageConfirmation = useHexaSentinelStore(s => s.addVantageConfirmation)
+  const setAPNICLoaded      = useHexaSentinelStore(s => s.setAPNICLoaded)
+  const addIncident         = useHexaSentinelStore(s => s.addIncident)
 
-  // NOTE: enrichAndAdd and RIS callbacks call useSHYENStore.getState() directly
+  // NOTE: enrichAndAdd and RIS callbacks call useHexaSentinelStore.getState() directly
   // to always get fresh state — no stale closure risk.
 
   const [showBreach,      setShowBreach]      = useState(false)
@@ -374,13 +374,13 @@ export default function App() {
     // session effect below instead. This is the core of the zero-live-
     // dependency guarantee: no wss:// connection attempt at all in demo mode.
     if (!apnicReady || appMode !== 'live') return
-    useSHYENStore.getState().clearIncidents() // clean slate — no leftover demo incidents in live view
+    useHexaSentinelStore.getState().clearIncidents() // clean slate — no leftover demo incidents in live view
     const ris = new RIPERISConnection({
       onStatusChange: setRisStatus,
       onError: msg => { setRisError(msg); console.warn('[HexaSentinel RIS]', msg) },
       onEntry: entry => {
         // Always use fresh store state — avoids stale closure from React hook snapshot
-        const store = useSHYENStore.getState()
+        const store = useHexaSentinelStore.getState()
         const { addTickerEntry, incrementRisStats, incrementRisIndianCount, addVantageConfirmation, selectIncident } = store
         // Ticker dedupe — don't spam identical "ANOMALY: ..." lines every few seconds
         const lastShown = recentTickerTexts.get(entry.text)
@@ -458,7 +458,7 @@ export default function App() {
         })
       },
       onWithdrawal: entry => {
-        const s = useSHYENStore.getState()
+        const s = useHexaSentinelStore.getState()
         s.addTickerEntry({ text: entry.text, suspicious: false, timestamp: entry.timestamp, realData: true, isWithdrawal: true })
         s.incrementRisStats()
       },
@@ -480,7 +480,7 @@ export default function App() {
   // so the log stays meaningful rather than noisy.
   useEffect(() => {
     const CHECKPOINT_INTERVAL_MS = 120000
-    const t = setInterval(() => useSHYENStore.getState().recordCheckpoint('interval'), CHECKPOINT_INTERVAL_MS)
+    const t = setInterval(() => useHexaSentinelStore.getState().recordCheckpoint('interval'), CHECKPOINT_INTERVAL_MS)
     return () => clearInterval(t)
   }, [])
 
@@ -489,7 +489,7 @@ export default function App() {
     // from the store (not a closure var) so this listener doesn't need to be
     // torn down/re-added on every mode switch.
     const fn = e => {
-      if ((e.key==='b'||e.key==='B') && e.target.tagName!=='INPUT' && useSHYENStore.getState().appMode === 'demo') {
+      if ((e.key==='b'||e.key==='B') && e.target.tagName!=='INPUT' && useHexaSentinelStore.getState().appMode === 'demo') {
         setShowBreach(true)
       }
     }
@@ -507,7 +507,7 @@ export default function App() {
       (event) => {
         const score = event.score ?? 0
         if (score >= 0.85 && event.type !== 'pong') {
-          const store  = useSHYENStore.getState()
+          const store  = useHexaSentinelStore.getState()
           const level  = score >= 0.92 ? 'CRITICAL' : 'WARNING'
           const report = event.report ?? ''
           // Append to OperationalTimeline
@@ -533,8 +533,8 @@ export default function App() {
   // Zero network calls happen in this effect.
   useEffect(() => {
     if (appMode !== 'demo') return
-    useSHYENStore.getState().clearIncidents()
-    useSHYENStore.getState().setRisStatus('connected') // demo mode shows as "connected" — it's not lying, it's simulating a healthy session
+    useHexaSentinelStore.getState().clearIncidents()
+    useHexaSentinelStore.getState().setRisStatus('connected') // demo mode shows as "connected" — it's not lying, it's simulating a healthy session
 
     let cancelled = false
     let i = 0
@@ -544,7 +544,7 @@ export default function App() {
       // Defer without advancing — a paused demo picks up at the same
       // script index once resumed, rather than silently dropping
       // incidents while paused.
-      if (useSHYENStore.getState().isPaused) {
+      if (useHexaSentinelStore.getState().isPaused) {
         setTimeout(playNext, 1000)
         return
       }
@@ -574,7 +574,7 @@ export default function App() {
     // while not in Demo Mode (e.g. a stale panel left open across a mode
     // switch), refuse to inject the fabricated incident into the shared
     // store that Live Mode's feed/map/stats read from.
-    if (useSHYENStore.getState().appMode !== 'demo') {
+    if (useHexaSentinelStore.getState().appMode !== 'demo') {
       console.warn('[HexaSentinel] Blocked: Breach Simulator output rejected — appMode is not demo')
       return
     }
@@ -763,7 +763,7 @@ function GlobeStats({ incidents }) {
 }
 
 function EmptyState({ apnicReady }) {
-  const appMode = useSHYENStore(s => s.appMode)
+  const appMode = useHexaSentinelStore(s => s.appMode)
   return (
     <div style={{ display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', height:'100%', gap:16 }}>
       <div style={{ width:48, height:48, border:'1px solid rgba(0,255,136,0.15)', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center' }}>

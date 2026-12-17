@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import { queryHexaSentinel } from '../../api/hexasentinelAPI.js'
 
 const SYSTEM_PROMPT = `You are HexaSentinel, an on-device network security analyst powered by Llama 3.2 3B on the Qualcomm Hexagon NPU. Answer questions about BGP incidents, network threats, and Indian internet infrastructure concisely and technically. Keep answers under 100 words. No markdown formatting.`
@@ -24,7 +24,7 @@ async function queryAI(question, context) {
 }
 
 export default function ConversationalQuery({ compact, incidentId }) {
-  const incidents = useSHYENStore(s => s.incidents)
+  const incidents = useHexaSentinelStore(s => s.incidents)
   const [query,   setQuery]   = useState('')
   const [answer,  setAnswer]  = useState('')
   const [loading, setLoading] = useState(false)

@@ -6,7 +6,7 @@
 import { useState } from 'react'
 import { generateCERTInReport } from '../../utils/pdfExport.js'
 import { generateISPNotification } from '../../api/hexasentinelAPI.js'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 function buildReport(inc) {
   const ts  = new Date(inc.timestamp).toISOString().replace('T',' ').slice(0,19)

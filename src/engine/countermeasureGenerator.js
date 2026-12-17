@@ -9,7 +9,7 @@
  *   the technique real operators (e.g. Apple, July 2022 Rostelecom hijack)
  *   actually use to win traffic back via BGP's longest-prefix-match rule.
  *
- *   It does NOT push these to any real router, RIR, or IXP. SHYEN has no BGP
+ *   It does NOT push these to any real router, RIR, or IXP. HexaSentinel has no BGP
  *   session, no RPKI signing authority, and no IXP peering — no browser app
  *   does. Generation is fully autonomous (fires the instant a real incident
  *   is confirmed, no human click needed); DEPLOYMENT of the generated
@@ -128,7 +128,7 @@ export function generateFlowspec(incident) {
 // roughly 5 hours into the incident to redirect traffic back.
 // Trade-off real engineers weigh: this deaggregates the global routing
 // table (adds routes to every BGP router on earth), so it's used as a
-// deliberate emergency response, not a default — SHYEN flags that cost.
+// deliberate emergency response, not a default — HexaSentinel flags that cost.
 export function generateMoreSpecific(incident) {
   const prefix = incident.prefix ?? '0.0.0.0/0'
   const asn    = incident.victim?.asn ?? 'AS?'

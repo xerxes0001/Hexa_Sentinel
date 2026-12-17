@@ -17,7 +17,7 @@ export const HISTORICAL_PRECEDENTS = [
     year: 2008,
     matchTypes: ['ORIGIN_HIJACK'],
     primaryType: 'ORIGIN_HIJACK',
-    sectors: [], // real event targeted a tech/media company, not one of SHYEN's monitored sectors
+    sectors: [], // real event targeted a tech/media company, not one of HexaSentinel's monitored sectors
     summary: 'Pakistan Telecom (AS17557) announced a more-specific route for YouTube\'s address block, intending to block YouTube domestically for censorship purposes. The route leaked to Pakistan Telecom\'s upstream (PCCW) and propagated globally, taking YouTube offline worldwide for roughly two hours.',
     lesson: 'Demonstrates how even a locally-intended, non-malicious route announcement can cause global outages without origin validation — the founding case study for why RPKI/ROV exists.',
     source: 'Widely documented by RIPE NCC and multiple contemporary reports (Feb 2008).',
@@ -28,7 +28,7 @@ export const HISTORICAL_PRECEDENTS = [
     year: 2022,
     matchTypes: ['ORIGIN_HIJACK', 'SUBPREFIX_HIJACK'],
     primaryType: 'ORIGIN_HIJACK',
-    sectors: [], // real event targeted tech companies, not one of SHYEN's monitored sectors
+    sectors: [], // real event targeted tech companies, not one of HexaSentinel's monitored sectors
     summary: 'Russian ISP Rostelecom (AS12389) originated around 200 IP prefixes belonging to major providers including Apple, Facebook/Meta, and Twitter for roughly an hour. Apple\'s response — announcing a more-specific prefix to win the traffic back via BGP\'s longest-prefix-match rule — is the same technique HexaSentinel\'s countermeasure generator produces automatically.',
     lesson: 'The real-world precedent for the more-specific prefix countermeasure this dashboard generates for every incident.',
     source: 'Reported by network researchers including Doug Madory (Kentik), July 2022.',
@@ -65,7 +65,7 @@ export const HISTORICAL_PRECEDENTS = [
  *     25 pts for matching a secondary/related type in matchTypes.
  *   - Sector: 20 pts if the incident's victim sector matches a sector the
  *     real precedent actually affected (only scored where that's known —
- *     see the honesty note on `sectors: []` above for events where SHYEN's
+ *     see the honesty note on `sectors: []` above for events where HexaSentinel's
  *     sector taxonomy doesn't map cleanly onto the real target).
  *   - Coordinated attack: 25 pts, but ONLY counted in the denominator for
  *     precedents where that pattern is actually part of what happened
@@ -88,7 +88,7 @@ function computeMatchScore(incident, precedent) {
   // actually known — same fairness principle as coordinatedAttack below:
   // don't penalize a precedent for a criterion nobody can honestly
   // evaluate for it (Pakistan/YouTube and Rostelecom targeted companies
-  // outside SHYEN's sector taxonomy, not "no sector, so always a miss").
+  // outside HexaSentinel's sector taxonomy, not "no sector, so always a miss").
   if (precedent.sectors?.length) {
     maxScore += 20
     if (precedent.sectors.includes(incident.victim?.sector)) score += 20

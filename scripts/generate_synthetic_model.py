@@ -87,7 +87,7 @@ def main():
     X[s2:s2+nh, 22] = RNG.beta(9, 1, nh)                  # very high SYN
     X[s2:s2+nh, 24] = RNG.normal(18, 5, nh).clip(5, 60)
     X[s2:s2+nh, 52] = RNG.beta(8, 2, nh)                  # high zero-payload
-    # C2 beaconing sub-group (PVGCOET scenario, slide 8)
+    # C2 beaconing sub-group (campus scenario, slide 8)
     X[s2+nh:, 0]    = RNG.normal(0.5, 0.1, n2-nh).clip(0.1, 2)  # very low rate
     X[s2+nh:, 52]   = RNG.beta(15, 1, n2-nh)              # near-100% zero payload
     X[s2+nh:, 30]   = RNG.uniform(0.05, 0.3, n2-nh)       # single-port (low entropy)

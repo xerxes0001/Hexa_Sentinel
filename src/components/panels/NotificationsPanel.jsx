@@ -2,12 +2,12 @@
  * Notifications Panel — slide-in from top-right
  * Shows AI decisions, anomaly alerts, RPKI results, country resolutions
  */
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 export default function NotificationsPanel({ onClose }) {
-  const notifications      = useSHYENStore(s => s.notifications)
-  const activityLog        = useSHYENStore(s => s.activityLog)
-  const dismissNotification = useSHYENStore(s => s.dismissNotification)
+  const notifications      = useHexaSentinelStore(s => s.notifications)
+  const activityLog        = useHexaSentinelStore(s => s.activityLog)
+  const dismissNotification = useHexaSentinelStore(s => s.dismissNotification)
 
   const LEVEL_COLOR = { SUCCESS:'#30d158', INFO:'#00bfff', ACTION:'#ff6b00', WARNING:'#ffd60a' }
 

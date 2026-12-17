@@ -7,7 +7,7 @@
  * rpkiGapScanner.js and changeHistory.js; consolidated here so there's
  * one implementation to maintain. Safe to share a single in-memory Map
  * across all callers since every caller namespaces its own storage key
- * (e.g. 'shyen_rpki_scan_history', 'shyen_change_history').
+ * (e.g. 'hexasentinel_rpki_scan_history', 'hexasentinel_change_history').
  */
 const memoryFallback = new Map()
 

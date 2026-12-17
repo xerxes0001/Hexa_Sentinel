@@ -1,9 +1,9 @@
 // Feature #71 — Last 24h summary panel
 import { useMemo } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 export default function Last24hSummary() {
-  const incidents = useSHYENStore(s => s.incidents)
+  const incidents = useHexaSentinelStore(s => s.incidents)
   const now = Date.now()
   const window24h = 24 * 3600 * 1000
 
@@ -11,7 +11,7 @@ export default function Last24hSummary() {
     const recent = incidents.filter(i => now - new Date(i.timestamp).getTime() < window24h)
     return {
       detected:    recent.length,
-      // Real incidents never reach MITIGATED (SHYEN generates countermeasures,
+      // Real incidents never reach MITIGATED (HexaSentinel generates countermeasures,
       // it doesn't deploy them) — this counts countermeasure generation + any demo mitigations.
       mitigated:   recent.filter(i => i.countermeasuresReady || i.status === 'MITIGATED').length,
       investigating: recent.filter(i => i.status === 'DETECTED' && i.forensicsReady).length,

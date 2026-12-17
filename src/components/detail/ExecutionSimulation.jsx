@@ -1,11 +1,11 @@
 /**
  * Execution Simulation — DEMO MODE ONLY.
  *
- * Shows the human-in-the-loop step SHYEN is honest about everywhere else:
+ * Shows the human-in-the-loop step HexaSentinel is honest about everywhere else:
  * a network engineer must authorize deployment before anything real would
  * happen. This panel lets you simulate that authorization for a demo
  * audience and then walks through what deployment would look like —
- * clearly and repeatedly labeled as simulated throughout, because SHYEN
+ * clearly and repeatedly labeled as simulated throughout, because HexaSentinel
  * has no real BGP session in demo mode OR live mode. This never renders
  * for a real (isRealData) incident — see the gate in DetailPanel.jsx.
  */

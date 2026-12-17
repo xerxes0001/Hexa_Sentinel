@@ -1,6 +1,6 @@
 # HexaSentinel — Competition Demo Script
 **Qualcomm Snapdragon AI Lab Challenge 2026**  
-*Aniket Khot · PVGCOET, Pune*
+*Indraneel Kiran Rananaware · Sinhgad Institute of Technology, Lonavala*
 
 ---
 

@@ -2,7 +2,7 @@
  * Profile Panel — user settings, priorities, report email
  */
 import { useState, useRef } from 'react'
-import { useProfileStore } from '../../store/useSHYENStore.js'
+import { useProfileStore } from '../../store/useHexaSentinelStore.js'
 
 function Field({ label, value, onChange, type = 'text', placeholder }) {
   return (

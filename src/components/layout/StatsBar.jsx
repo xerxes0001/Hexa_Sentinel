@@ -1,4 +1,4 @@
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import { INDIAN_ASNS }   from '../../data/indianASNs.js'
 function StatCard({ label, value, color, sub, delta, deltaColor }) {
   return (
@@ -18,14 +18,14 @@ function StatCard({ label, value, color, sub, delta, deltaColor }) {
 }
 
 export default function StatsBar() {
-  const totalAnnouncements = useSHYENStore(s => s.totalAnnouncements)
-  const incidents          = useSHYENStore(s => s.incidents)
-  const risIndianCount     = useSHYENStore(s => s.risIndianCount)
-  const apnicCount         = useSHYENStore(s => s.apnicCount)
-  const systemTime         = useSHYENStore(s => s.systemTime)
+  const totalAnnouncements = useHexaSentinelStore(s => s.totalAnnouncements)
+  const incidents          = useHexaSentinelStore(s => s.incidents)
+  const risIndianCount     = useHexaSentinelStore(s => s.risIndianCount)
+  const apnicCount         = useHexaSentinelStore(s => s.apnicCount)
+  const systemTime         = useHexaSentinelStore(s => s.systemTime)
 
   const active    = incidents.filter(i => i.status === 'DETECTED').length
-  // "Mitigated" only ever applies to DEMO incidents (SHYEN can't mitigate for
+  // "Mitigated" only ever applies to DEMO incidents (HexaSentinel can't mitigate for
   // real). For real incidents, count countermeasure artifacts generated instead.
   const cmReady   = incidents.filter(i => i.countermeasuresReady).length
   const demoMit   = incidents.filter(i => i.isSimulated && i.status === 'MITIGATED').length

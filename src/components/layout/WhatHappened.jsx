@@ -3,7 +3,7 @@
  * Always visible, updates on every new incident
  * Explains the latest event in plain English for non-technical judges
  */
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const SECTOR_IMPACT = {
   Financial:  'financial transactions may be at risk',
@@ -22,8 +22,8 @@ const ATTACK_PLAIN = {
 }
 
 export default function WhatHappened() {
-  const incidents  = useSHYENStore(s => s.incidents)
-  const systemTime = useSHYENStore(s => s.systemTime)
+  const incidents  = useHexaSentinelStore(s => s.incidents)
+  const systemTime = useHexaSentinelStore(s => s.systemTime)
   const latest    = incidents[0]
 
   if (!latest) {

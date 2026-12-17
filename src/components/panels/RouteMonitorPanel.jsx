@@ -2,7 +2,7 @@
  * Route Monitor Panel — type any ASN or IP to monitor its BGP routes
  */
 import { useState } from 'react'
-import { useMonitorStore } from '../../store/useSHYENStore.js'
+import { useMonitorStore } from '../../store/useHexaSentinelStore.js'
 
 async function lookupRoutes(value, type) {
   try {

@@ -176,7 +176,7 @@ export function applyAutonomousDecision(incident, decision) {
   }
 
   // NOTE: this path only ever runs for REAL incidents (AI analysis is skipped
-  // for simulated/demo incidents in App.jsx). SHYEN has no real BGP session,
+  // for simulated/demo incidents in App.jsx). HexaSentinel has no real BGP session,
   // RPKI signing authority, or IXP peering — it cannot actually push these
   // actions to the network, so this never claims MITIGATED. The AI's role is
   // threat analysis and recommending which of the already-generated

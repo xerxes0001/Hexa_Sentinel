@@ -11,7 +11,7 @@
  * (i.e. when history was recovered from before an interruption).
  */
 import { useState, useMemo } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const TYPE_COLOR = {
   DETECTED:    '#ff9f0a',
@@ -123,9 +123,9 @@ function EntryRow({ entry, onFilterIncident }) {
 }
 
 export default function ChangeHistoryPanel({ onClose }) {
-  const changeHistory        = useSHYENStore(s => s.changeHistory)
-  const clearChangeHistoryLog = useSHYENStore(s => s.clearChangeHistoryLog)
-  const recordCheckpoint     = useSHYENStore(s => s.recordCheckpoint)
+  const changeHistory        = useHexaSentinelStore(s => s.changeHistory)
+  const clearChangeHistoryLog = useHexaSentinelStore(s => s.clearChangeHistoryLog)
+  const recordCheckpoint     = useHexaSentinelStore(s => s.recordCheckpoint)
   const [typeFilter, setTypeFilter] = useState('All')
   const [incidentFilter, setIncidentFilter] = useState('All')
 

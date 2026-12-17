@@ -4,7 +4,7 @@
  * Pure SVG, no external libraries
  */
 import { useState, useRef } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import earthMapUrl from '../../assets/earth-map.png'
 import { INDIA_BOUNDARY, INDIA_FILL_COLOR, INDIA_ISLAND_TERRITORIES } from '../../data/indiaBoundary.js'
 import { INDIAN_ASNS } from '../../data/indianASNs.js'
@@ -117,7 +117,7 @@ export default function ThreatMap({ onCountryClick, selectedCountry }) {
   const vbY = (MAP_H - vbH) / 2 - pan.y
   const viewBox = `${vbX} ${vbY} ${vbW} ${vbH}`
 
-  const incidents = useSHYENStore(s => s.incidents)
+  const incidents = useHexaSentinelStore(s => s.incidents)
 
   // Build attack map — one entry per country, worst severity wins
   const sevOrder = SEVERITY_ORDER
@@ -176,7 +176,7 @@ export default function ThreatMap({ onCountryClick, selectedCountry }) {
         ))}
 
         {/* Real-world country boundaries (re-projected equirectangular,
-            recolored to the SHYEN dark/green theme — same asset as Globe3D) */}
+            recolored to the HexaSentinel dark/green theme — same asset as Globe3D) */}
         <image
           href={earthMapUrl}
           x={0} y={0} width={MAP_W} height={MAP_H}

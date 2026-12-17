@@ -1,7 +1,7 @@
 # HexaSentinel — Setup Guide
 
 > Qualcomm Snapdragon AI Lab Challenge 2026  
-> Aniket Anand Khot · PVGCOET, Pune
+> Indraneel Kiran Rananaware · Sinhgad Institute of Technology, Lonavala
 
 ---
 
@@ -145,5 +145,5 @@ Without Npcap, HexaSentinel auto-activates **simulation mode** — all features 
 
 ---
 
-*Submitted by Aniket Anand Khot — PVGCOET, Savitribai Phule Pune University*  
-*khotaniket3006@gmail.com*
+*Submitted by Indraneel Kiran Rananaware — Sinhgad Institute of Technology, Lonavala, Savitribai Phule Pune University*  
+*indraneeelrananaware4190@gmail.com*

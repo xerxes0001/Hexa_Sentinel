@@ -403,15 +403,15 @@ td:first-child { color:var(--text); font-weight:500; }
   <div class="meta-card">
     <div>
       <div class="mi-label">Submitted by</div>
-      <div class="mi-val">Aniket Khot</div>
+      <div class="mi-val">Indraneel Kiran Rananaware</div>
     </div>
     <div>
       <div class="mi-label">Institution</div>
-      <div class="mi-val">PVGCOET, Pune</div>
+      <div class="mi-val">Sinhgad Institute of Technology, Lonavala</div>
     </div>
     <div>
       <div class="mi-label">Programme</div>
-      <div class="mi-val">E&TC Engineering, SY B.Tech</div>
+      <div class="mi-val">B.Tech Computer Engineering</div>
     </div>
     <div>
       <div class="mi-label">University</div>
@@ -474,14 +474,14 @@ td:first-child { color:var(--text); font-weight:500; }
         <tr><td>Frontend</td><td>React 18 + Vite + Zustand + D3.js</td></tr>
         <tr><td>Backend</td><td>Python 3.11 — FastAPI + scapy + qai-hub-models</td></tr>
         <tr><td>Target Use Case</td><td>On-device cybersecurity for Indian enterprises, SMBs &amp; academic institutions</td></tr>
-        <tr><td>Derived From</td><td>SHYEN / RouteGuard AI (substantially modified — cloud AI fully replaced)</td></tr>
+        <tr><td>Derived From</td><td>HexaSentinel v1 BGP dashboard (substantially modified — cloud AI fully replaced)</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="callout">
     <div class="callout-icon">⚡</div>
-    <div class="callout-body">HexaSentinel is a significant evolution of <strong>SHYEN (Security Hub for Yielding Edge Networks)</strong> — the author's existing multi-agent BGP threat intelligence dashboard — re-architected to eliminate all cloud AI dependencies and execute every inference workload natively on Snapdragon silicon. The Groq cloud API that previously powered SHYEN is replaced entirely by Qualcomm AI Hub models on the Hexagon NPU.</div>
+    <div class="callout-body">HexaSentinel is a significant evolution of <strong>HexaSentinel v1</strong> — the author's earlier multi-agent BGP threat intelligence dashboard — re-architected to eliminate all cloud AI dependencies and execute every inference workload natively on Snapdragon silicon. The Groq cloud API that previously powered HexaSentinel v1 is replaced entirely by Qualcomm AI Hub models on the Hexagon NPU.</div>
   </div>
 </div>
 </section>
@@ -530,14 +530,14 @@ td:first-child { color:var(--text); font-weight:500; }
 </div>
 </section>
 
-<!-- ══════════════ BACKGROUND: SHYEN ══════════════ -->
-<section id="shyen" class="alt">
+<!-- ══════════════ BACKGROUND: HexaSentinel v1 ══════════════ -->
+<section id="hexasentinel-v1" class="alt">
 <div class="wrap">
   <div class="sec-eyebrow">Background</div>
   <h2 class="sec-title">Where HexaSentinel came from</h2>
-  <p class="sec-lead">HexaSentinel is built on SHYEN — a real-world BGP threat intelligence dashboard developed by the author. Understanding SHYEN clarifies what HexaSentinel is evolving, and why the transformation matters.</p>
+  <p class="sec-lead">HexaSentinel is built on HexaSentinel v1 — an earlier BGP threat intelligence dashboard developed by the author. Understanding HexaSentinel v1 clarifies what HexaSentinel is evolving from, and why the transformation matters.</p>
 
-  <h3 style="font-size:16px;color:var(--t2);margin-bottom:24px;font-weight:400">SHYEN (Security Hub for Yielding Edge Networks) features four autonomous agents:</h3>
+  <h3 style="font-size:16px;color:var(--t2);margin-bottom:24px;font-weight:400">HexaSentinel v1 features four autonomous agents:</h3>
 
   <div class="g2" style="margin-bottom:40px">
     <div class="card card-l-cyan">
@@ -558,11 +558,11 @@ td:first-child { color:var(--text); font-weight:500; }
     </div>
   </div>
 
-  <h3 style="font-size:19px;margin-bottom:24px">The transformation: from SHYEN to HexaSentinel</h3>
+  <h3 style="font-size:19px;margin-bottom:24px">The transformation: from HexaSentinel v1 to HexaSentinel</h3>
 
   <div class="transform">
     <div class="tf-panel tf-before">
-      <div class="tf-label" style="color:var(--rose)">Before — SHYEN</div>
+      <div class="tf-label" style="color:var(--rose)">Before — HexaSentinel v1</div>
       <div class="tf-title">Cloud AI Dependency</div>
       <ul class="tf-list">
         <li>AI analysis runs on Groq cloud API — all threat data leaves the device</li>
@@ -843,7 +843,7 @@ td:first-child { color:var(--text); font-weight:500; }
     </div>
     <div class="card card-l-cyan">
       <h3>React Dashboard</h3>
-      <p>Adapted from SHYEN's codebase. Connects via local FastAPI WebSocket. Shows a live threat feed, D3 network graph, severity meter, Llama-powered AI explanation panel, and one-click CERT-In format PDF export.</p>
+      <p>Adapted from the HexaSentinel v1 codebase. Connects via local FastAPI WebSocket. Shows a live threat feed, D3 network graph, severity meter, Llama-powered AI explanation panel, and one-click CERT-In format PDF export.</p>
     </div>
   </div>
 </div>
@@ -1009,8 +1009,8 @@ response = model.<span class="cf">generate</span>(prompt, max_new_tokens=<span c
 
   <div class="scenario">
     <div class="scenario-tag c">Scenario 1 — Education</div>
-    <h3>Protecting PVGCOET's network — a real deployment context</h3>
-    <p>The college network at PVGCOET, Pune connects hundreds of student devices, lab computers, IoT sensors, and administrative systems across multiple buildings. An IT administrator today has no AI-powered threat detection, only basic firewall rules that block known-bad IPs but cannot detect novel attack patterns — and zero natural-language explanation of raw log alerts.</p>
+    <h3>Protecting Sinhgad Institute of Technology's network — a real deployment context</h3>
+    <p>The college network at Sinhgad Institute of Technology, Lonavala connects hundreds of student devices, lab computers, IoT sensors, and administrative systems across multiple buildings. An IT administrator today has no AI-powered threat detection, only basic firewall rules that block known-bad IPs but cannot detect novel attack patterns — and zero natural-language explanation of raw log alerts.</p>
     <p>With HexaSentinel installed on the admin's HP AI PC: continuous local monitoring without any cloud subscription, real-time anomaly detection, and plain-English alerts that even a non-specialist can act on. No CERT-In expertise required to interpret the output.</p>
   </div>
 
@@ -1025,7 +1025,7 @@ CRITICAL — Detected unusual DNS failure rate (47% vs 2% baseline) combined wit
 → Consider switching to DoH (DNS-over-HTTPS) with a trusted resolver  
 → Contact your ISP if anomaly persists beyond 5 minutes
     </div>
-    <p style="margin-top:14px">This is exactly the contextual, actionable security guidance SHYEN aimed to provide via cloud AI — now running entirely on the Hexagon NPU.</p>
+    <p style="margin-top:14px">This is exactly the contextual, actionable security guidance HexaSentinel v1 aimed to provide via cloud AI — now running entirely on the Hexagon NPU.</p>
   </div>
 </div>
 </section>
@@ -1114,8 +1114,8 @@ Subsequent:  &lt; 20 seconds</span>
           </div>
           <div class="rm-item" style="border-left-color:rgba(12,212,245,0.3)">
             <div style="position:absolute;left:-5px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--cyan);border:2px solid var(--bg)"></div>
-            <div class="rm-item-t">SHYEN BGP Re-integration</div>
-            <div class="rm-item-d">Re-integrate SHYEN's RIPE RIS WebSocket BGP monitoring, replacing the Groq API with the on-device Llama model for correlation and report generation — full circle from the original project.</div>
+            <div class="rm-item-t">HexaSentinel BGP Re-integration</div>
+            <div class="rm-item-d">Re-integrate HexaSentinel's RIPE RIS WebSocket BGP monitoring, replacing the Groq API with the on-device Llama model for correlation and report generation — full circle from the original project.</div>
           </div>
           <div class="rm-item" style="border-left-color:rgba(12,212,245,0.3)">
             <div style="position:absolute;left:-5px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--cyan);border:2px solid var(--bg)"></div>
@@ -1162,7 +1162,7 @@ Subsequent:  &lt; 20 seconds</span>
   <p class="sec-lead">The capabilities HexaSentinel delivers were, until now, available only through expensive enterprise cloud security subscriptions — tools that are fundamentally inaccessible to the Indian SMBs, academic institutions, and individuals who need them most.</p>
 
   <div style="max-width:720px;line-height:1.85;color:var(--t2);font-size:16px;margin-bottom:40px">
-    <p style="margin-bottom:18px">HexaSentinel addresses this directly. By re-architecting SHYEN onto the Snapdragon X Elite platform — replacing cloud AI with Qualcomm AI Hub models running on the Hexagon NPU — HexaSentinel delivers AI-powered threat detection and natural-language explanation directly on a consumer HP AI PC, with zero internet dependency at runtime.</p>
+    <p style="margin-bottom:18px">HexaSentinel addresses this directly. By re-architecting HexaSentinel v1 onto the Snapdragon X Elite platform — replacing cloud AI with Qualcomm AI Hub models running on the Hexagon NPU — HexaSentinel delivers AI-powered threat detection and natural-language explanation directly on a consumer HP AI PC, with zero internet dependency at runtime.</p>
     <p>The project is a concrete demonstration of what becomes possible when a model like Llama 3.2 3B runs at the edge: not a compromise relative to cloud AI, but a genuine advancement in <strong style="color:var(--text)">privacy</strong>, <strong style="color:var(--text)">latency</strong>, <strong style="color:var(--text)">resilience</strong>, and <strong style="color:var(--text)">power efficiency</strong>. The device becomes its own security analyst — with no subscription, no data egress, and no single point of failure.</p>
   </div>
 
@@ -1170,7 +1170,7 @@ Subsequent:  &lt; 20 seconds</span>
     <div class="callout-icon">🏆</div>
     <div class="callout-body" style="font-size:15px">
       <strong>Competition Alignment</strong><br/>
-      HexaSentinel is a significantly modified version of the SHYEN project, incorporating AI models from Qualcomm AI Hub (Llama 3.2 3B Instruct quantized for QNN Runtime) and a new ONNX-based network anomaly classifier running on the Hexagon NPU. All solutions are designed for Snapdragon-powered HP AI PCs. This proposal represents the sole, original work of the participant.
+      HexaSentinel is a significantly modified version of the HexaSentinel v1 project, incorporating AI models from Qualcomm AI Hub (Llama 3.2 3B Instruct quantized for QNN Runtime) and a new ONNX-based network anomaly classifier running on the Hexagon NPU. All solutions are designed for Snapdragon-powered HP AI PCs. This proposal represents the sole, original work of the participant.
     </div>
   </div>
 
@@ -1215,9 +1215,9 @@ Subsequent:  &lt; 20 seconds</span>
 <!-- ══════════════ FOOTER ══════════════ -->
 <footer class="footer">
   <div class="wrap">
-    <div class="footer-name">Aniket Khot</div>
-    <div class="footer-sub" style="margin-top:6px">Electronics &amp; Telecommunication Engineering, SY B.Tech · PVGCOET, Savitribai Phule Pune University</div>
-    <div class="footer-sub" style="margin-top:4px">khotaniket3006@gmail.com · September 2026</div>
+    <div class="footer-name">Indraneel Kiran Rananaware</div>
+    <div class="footer-sub" style="margin-top:6px">Department of Computer Engineering (B.Tech) · Sinhgad Institute of Technology, Lonavala · Savitribai Phule Pune University</div>
+    <div class="footer-sub" style="margin-top:4px">indraneeelrananaware4190@gmail.com · September 2026</div>
     <div style="margin-top:24px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
       <span class="chip chip-c" style="font-size:10px">Qualcomm Snapdragon AI Lab Challenge 2026</span>
       <span class="chip chip-p" style="font-size:10px">HexaSentinel — On-Device Network Threat Intelligence</span>

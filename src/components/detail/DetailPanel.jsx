@@ -1,5 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react'
-import { useSHYENStore }    from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore }    from '../../store/useHexaSentinelStore.js'
 import SeverityBadge        from '../shared/SeverityBadge.jsx'
 import VantageMatrix        from './VantageMatrix.jsx'
 import RPKIStatus           from './RPKIStatus.jsx'
@@ -20,10 +20,10 @@ const SEV_COLOR     = { CRITICAL:'var(--accent-red)', HIGH:'var(--accent-orange)
 const SECTOR_COLORS = { Financial:'#ff2d55', Government:'#ffd60a', Defense:'#ff6b00', Telecom:'#00bfff', ISP:'#00ff88', IXP:'#bf5af2' }
 
 export default function DetailPanel({ incident: inc }) {
-  const addActivityLog = useSHYENStore(s => s.addActivityLog)
-  const triggerAction  = useSHYENStore(s => s.triggerAction)
-  const allIncidents   = useSHYENStore(s => s.incidents)
-  const selectIncident  = useSHYENStore(s => s.selectIncident)
+  const addActivityLog = useHexaSentinelStore(s => s.addActivityLog)
+  const triggerAction  = useHexaSentinelStore(s => s.triggerAction)
+  const allIncidents   = useHexaSentinelStore(s => s.incidents)
+  const selectIncident  = useHexaSentinelStore(s => s.selectIncident)
   const [showForensics, setShowForensics] = useState(false)
   const [responseTab, setResponseTab] = useState('countermeasures') // 'countermeasures' | 'execution'
   const [mainTab, setMainTab] = useState('overview') // 'overview' | 'intel' | 'response' | 'blast' | 'log'

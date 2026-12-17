@@ -1,4 +1,4 @@
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import { useUptime } from '../../hooks/useUptime.js'
 
 const STATUS_COLORS = { connected:'#00ff88', connecting:'#ffd60a', disconnected:'#666', error:'#ff2d55' }
@@ -6,9 +6,9 @@ const STATUS_COLORS = { connected:'#00ff88', connecting:'#ffd60a', disconnected:
 const VANTAGE_CITIES = ['Amsterdam','Frankfurt','London','New York','Singapore','Tokyo','Sydney','Mumbai']
 
 export default function Footer() {
-  const risStatus  = useSHYENStore(s => s.risStatus)
-  const risCount   = useSHYENStore(s => s.risIndianCount)
-  const systemTime = useSHYENStore(s => s.systemTime)
+  const risStatus  = useHexaSentinelStore(s => s.risStatus)
+  const risCount   = useHexaSentinelStore(s => s.risIndianCount)
+  const systemTime = useHexaSentinelStore(s => s.systemTime)
   const color      = STATUS_COLORS[risStatus] ?? '#666'
 
   // Was previously a one-shot inline calc with mislabeled units (hours

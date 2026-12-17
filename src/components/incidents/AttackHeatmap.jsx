@@ -1,4 +1,4 @@
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const ATTACK_TYPES = ['Route Leak', 'Origin Hijack', 'Subprefix Hijack']
 const CONF_LEVELS  = ['Low', 'Medium', 'High', 'Critical']
@@ -18,7 +18,7 @@ const SEV_BG = {
 const SEV_TEXT = (n) => n === 0 ? '#333' : n < 3 ? '#30d158' : n < 6 ? '#ffd60a' : '#ff2d55'
 
 export default function AttackHeatmap() {
-  const incidents = useSHYENStore(s => s.incidents)
+  const incidents = useHexaSentinelStore(s => s.incidents)
 
   // Build matrix: [attackType][confLevel] = count
   const matrix = {}

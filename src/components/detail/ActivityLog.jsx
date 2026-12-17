@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const LEVELS = {
   ACTION: { color: 'var(--accent-blue)', bg: 'rgba(0,191,255,0.08)' },
@@ -12,7 +12,7 @@ function timeLabel(ts) {
 }
 
 export default function ActivityLog() {
-  const entries = useSHYENStore(s => s.activityLog)
+  const entries = useHexaSentinelStore(s => s.activityLog)
   const ref = useRef(null)
 
   useEffect(() => {

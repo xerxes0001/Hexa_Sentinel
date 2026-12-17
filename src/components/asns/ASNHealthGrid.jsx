@@ -1,4 +1,4 @@
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import { INDIAN_ASNS }   from '../../data/indianASNs.js'
 
 const SECTOR_COLORS = {
@@ -29,13 +29,13 @@ const RPKI_COVERAGE = {
 
 // NOTE: This used to render a mini trend line seeded with Math.random() —
 // a fabricated per-ASN health history with no backing data source, shown
-// unconditionally in Live Mode. SHYEN has no real time-series feed for
+// unconditionally in Live Mode. HexaSentinel has no real time-series feed for
 // per-ASN health, so per the "no substitute data in Live Mode" requirement
 // this was removed outright rather than replaced with another synthetic
 // stand-in. Re-add only if wired to a genuine historical data source.
 
 function ASNCard({ asn }) {
-  const incidents    = useSHYENStore(s => s.incidents)
+  const incidents    = useHexaSentinelStore(s => s.incidents)
   const asnIncidents = incidents.filter(i => i.victim?.asn === asn.asn)
   const active       = asnIncidents.filter(i => i.status === 'DETECTED').length
   const color        = SECTOR_COLORS[asn.sector] ?? '#888'

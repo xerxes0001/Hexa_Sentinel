@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import IncidentCard from './IncidentCard.jsx'
 
 const FILTERS = ['All','Critical','High','Medium','Low']
 
 export default function IncidentList({ filteredIncidents }) {
-  const incidents      = useSHYENStore(s => s.incidents)
-  const selectedId     = useSHYENStore(s => s.selectedIncidentId)
-  const selectIncident = useSHYENStore(s => s.selectIncident)
-  const triggerAction  = useSHYENStore(s => s.triggerAction)
+  const incidents      = useHexaSentinelStore(s => s.incidents)
+  const selectedId     = useHexaSentinelStore(s => s.selectedIncidentId)
+  const selectIncident = useHexaSentinelStore(s => s.selectIncident)
+  const triggerAction  = useHexaSentinelStore(s => s.triggerAction)
   const [filter, setFilter] = useState('All')
 
   const base = filteredIncidents ?? incidents

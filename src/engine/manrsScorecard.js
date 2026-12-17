@@ -8,10 +8,10 @@
  * scoring system.
  *
  * IMPORTANT — measured vs. not measured:
- *   SHYEN's actual data sources (live RPKI validity, RIPE RIS, RIPE STAT)
+ *   HexaSentinel's actual data sources (live RPKI validity, RIPE RIS, RIPE STAT)
  *   can genuinely measure ROA publication — that's action #4, Global
  *   Validation. The other three MANRS actions (Filtering, Anti-Spoofing,
- *   Coordination) require data SHYEN does not have access to — customer
+ *   Coordination) require data HexaSentinel does not have access to — customer
  *   filtering policy, source-address validation at the data plane, and
  *   PeeringDB/IRR contact records respectively. Rather than fabricate
  *   scores for those, this module explicitly marks them unmeasured. A

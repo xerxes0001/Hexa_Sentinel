@@ -13,7 +13,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const BASE = import.meta.env.VITE_HEXASENTINEL_API_URL ?? 'http://127.0.0.1:8000'
 
@@ -64,7 +64,7 @@ export default function NetworkGraph({ height = 400 }) {
   const [edgeCount, setEdgeCount] = useState(0)
   const [d3Ready,   setD3Ready]   = useState(false)
   const graphRef  = useRef({ nodes: [], edges: [] })
-  const incidents = useSHYENStore(s => s.incidents ?? [])
+  const incidents = useHexaSentinelStore(s => s.incidents ?? [])
 
   // ── Load D3 from CDN ──────────────────────────────────────────────────────
   useEffect(() => {

@@ -193,7 +193,7 @@ class PacketCapture:
     def _simulation_mode(self):
         """
         Realistic synthetic events for demo without Npcap/admin rights.
-        Includes the PVGCOET C2 beaconing scenario from Slide 8.
+        Includes the campus C2 beaconing scenario from Slide 8.
         """
         print("[Stage 1] Simulation: events fire every 30s "
               "(install Npcap + run as Admin for live capture)")
@@ -203,7 +203,7 @@ class PacketCapture:
             (0.12, "NORMAL",     {"pkt_rate":12.4, "byte_rate":4820, "unique_dsts":4,  "unique_ports":6,   "syn_ratio":0.07, "port_entropy":1.1, "zero_payload":0.02}, None),
             (0.08, "NORMAL",     {"pkt_rate":8.1,  "byte_rate":2100, "unique_dsts":3,  "unique_ports":5,   "syn_ratio":0.05, "port_entropy":0.9, "zero_payload":0.01}, None),
             (0.23, "NORMAL",     {"pkt_rate":18.2, "byte_rate":6400, "unique_dsts":6,  "unique_ports":9,   "syn_ratio":0.09, "port_entropy":1.8, "zero_payload":0.04}, None),
-            # ── Slide 8: PVGCOET C2 beaconing scenario ──────────────────────
+            # ── Slide 8: campus C2 beaconing scenario ──────────────────────
             (0.94, "THREAT",     {"pkt_rate":0.5,  "byte_rate":60,   "unique_dsts":1,  "unique_ports":1,   "syn_ratio":0.10, "port_entropy":0.1, "zero_payload":0.98},
              "SEVERITY: CRITICAL\n"
              "WHAT HAPPENED: Workstation 192.168.10.45 is exhibiting automated C2 beaconing "

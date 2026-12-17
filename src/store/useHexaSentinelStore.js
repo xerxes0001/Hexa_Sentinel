@@ -43,7 +43,7 @@ function pruneIncidents(incidents) {
   return [...active, ...keepMitigated].slice(0, MAX_INCIDENTS)
 }
 
-export const useSHYENStore = create(persist((set, get) => ({
+export const useHexaSentinelStore = create(persist((set, get) => ({
   incidents:          [],
   selectedIncidentId: null,
   ticker:             [],
@@ -166,7 +166,7 @@ export const useSHYENStore = create(persist((set, get) => ({
   // incidents on the same dashboard — clean slate on every mode switch.
   clearIncidents: () => set({ incidents: [], ticker: [], totalAnnouncements: 0 }),
 
-  activityLog: [ logEntry('INFO', 'SHYEN activity stream online') ],
+  activityLog: [ logEntry('INFO', 'HexaSentinel activity stream online') ],
 
   // Structured, persisted record of meaningful state transitions — see
   // src/engine/changeHistory.js. Hydrated from localStorage at store
@@ -405,7 +405,7 @@ export const useSHYENStore = create(persist((set, get) => ({
   setAPNICLoaded: (count) => set({ apnicLoaded: true, apnicCount: count }),
 }),
 {
-  name: 'shyen-session', // localStorage key
+  name: 'hexasentinel-session', // localStorage key
   storage: createJSONStorage(() => localStorage),
   version: 1,
 
@@ -444,10 +444,10 @@ export const useSHYENStore = create(persist((set, get) => ({
 
 // ── User profile store ────────────────────────────────────────────────────
 export const useProfileStore = create((set, get) => ({
-  name:         'Yash',
-  organization: 'DIGIFARM',
+  name:         'Indraneel Rananaware',
+  organization: 'Sinhgad Institute of Technology',
   country:      'India',
-  email:        '',
+  email:        'indraneeelrananaware4190@gmail.com',
   reportEmail:  '',
   photo:        null,
   priorities:   [],
@@ -475,5 +475,3 @@ export const useMonitorStore = create((set) => ({
   })),
   setLoading: (v) => set({ loading: v }),
 }))
-// Backward-compatibility aliases
-export { useSHYENStore as useHexaSentinelStore }

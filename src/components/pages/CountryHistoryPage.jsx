@@ -1,13 +1,13 @@
 /**
  * Full-page view of all attacks originating from a given country.
  */
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import { WORLD_COUNTRIES } from '../../data/worldCountries.js'
 import { SEVERITY_COLORS as SEV_COLOR } from '../../utils/severity.js'
 
 export default function CountryHistoryPage({ countryCode, onBack }) {
-  const incidents = useSHYENStore(s => s.incidents)
-  const selectIncident = useSHYENStore(s => s.selectIncident)
+  const incidents = useHexaSentinelStore(s => s.incidents)
+  const selectIncident = useHexaSentinelStore(s => s.selectIncident)
 
   const country = WORLD_COUNTRIES.find(c => c[0] === countryCode)
   const countryName = country?.[1] ?? countryCode

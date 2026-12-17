@@ -133,7 +133,7 @@ class AnomalyDetector:
         elif rst_ratio > 0.3:
             score += 0.10
 
-        # --- Beaconing: periodic zero-payload pulses (PVGCOET case study, slide 8)
+        # --- Beaconing: periodic zero-payload pulses (campus case study, slide 8)
         if zero_pay > 0.85:
             score += 0.20
         elif zero_pay > 0.60:

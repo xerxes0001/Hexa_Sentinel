@@ -1,4 +1,4 @@
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const STAGES = [
   { key:'detected',   label:'Anomaly\nDetected',        icon:'🔍', color:'#ff6b00' },
@@ -15,7 +15,7 @@ function formatTime(ts, offsetMs) {
 }
 
 export default function OperationalTimeline() {
-  const incidents = useSHYENStore(s => s.incidents)
+  const incidents = useHexaSentinelStore(s => s.incidents)
   const inc = incidents[0] // show latest incident
 
   if (!inc) return null

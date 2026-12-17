@@ -3,7 +3,7 @@
  * Shows for both autonomous decisions (green) and anomaly alerts (amber)
  */
 import { useEffect } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 
 const ACTION_LABELS = {
   PUSH_RPKI:  '✓ RPKI invalidation pushed autonomously',
@@ -13,8 +13,8 @@ const ACTION_LABELS = {
 }
 
 export default function AINotification() {
-  const notifications       = useSHYENStore(s => s.notifications)
-  const dismissNotification = useSHYENStore(s => s.dismissNotification)
+  const notifications       = useHexaSentinelStore(s => s.notifications)
+  const dismissNotification = useHexaSentinelStore(s => s.dismissNotification)
 
   useEffect(() => {
     if (notifications.length === 0) return

@@ -1,7 +1,7 @@
 /**
  * Change History Engine — Interruption Handling
  *
- * SHYEN's activityLog is a flat, in-memory, capped text feed — good for a
+ * HexaSentinel's activityLog is a flat, in-memory, capped text feed — good for a
  * live ticker, useless as evidence of what actually changed. This module
  * is the structured counterpart: every meaningful state transition (an
  * action taken on an incident, a status flip to MITIGATED, an AI decision

@@ -1,4 +1,4 @@
-// Feature #69 — Dynamic browser page title: SHYEN | N ACTIVE INCIDENTS
+// Feature #69 — Dynamic browser page title: HexaSentinel | N ACTIVE INCIDENTS
 import { useEffect } from 'react'
 
 export function usePageTitle(activeCount) {

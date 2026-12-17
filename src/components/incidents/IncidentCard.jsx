@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSHYENStore } from '../../store/useSHYENStore.js'
+import { useHexaSentinelStore } from '../../store/useHexaSentinelStore.js'
 import PulseRing     from '../shared/PulseRing.jsx'
 import SeverityBadge from '../shared/SeverityBadge.jsx'
 import Tag           from '../shared/Tag.jsx'
@@ -37,7 +37,7 @@ function RPKILock({ rpkiStatus }) {
 
 export default function IncidentCard({ incident: inc, selected, onClick, onAction }) {
   // Use shared systemTime from store — avoids 200 individual setIntervals
-  const systemTime = useSHYENStore(s => s.systemTime)
+  const systemTime = useHexaSentinelStore(s => s.systemTime)
   const color  = SEV_COLOR[inc.severity] ?? '#30d158'
   const active = inc.status === 'DETECTED'
 
